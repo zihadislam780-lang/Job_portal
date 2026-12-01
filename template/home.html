@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Welcome, {{ request.user.display_name }}</h2>
+
+{% if request.user.user_type == 'recruiter' %}
+    <p>You are a Recruiter!</p>
+    <a href="{% url 'job_post' %}">Post a Job</a> |
+    <a href="{% url 'my_jobs' %}">My Jobs</a> |
+{% else %}
+    <p>You are a Jobseeker!</p>
+    <a href="{% url 'job_list' %}">Find Jobs</a> |
+    <a href="{% url 'my_applications' %}">My Applications</a> |
+{% endif %}
+
+<a href="{% url 'profile' %}">My Profile</a> |
+<a href="{% url 'skill_match' %}">Skill Match</a> |
+<a href="{% url 'logout' %}">Logout</a>
+{% endblock %}

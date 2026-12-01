@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Recruiter Profile</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Company Name: <input type="text" name="company_name" value="{{ profile.company_name }}" required></p>
+    <p>Company Address: <input type="text" name="company_address" value="{{ profile.company_address }}" required></p>
+    <p>Company Website: <input type="text" name="company_website" value="{{ profile.company_website }}"></p>
+    <p>Company Description:<br>
+        <textarea name="company_description" rows="5" cols="40" required>{{ profile.company_description }}</textarea>
+    </p>
+
+    <button type="submit">Save Profile</button>
+</form>
+
+<p><a href="{% url 'home' %}">Back to Home</a></p>
+{% endblock %}

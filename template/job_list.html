@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Find Jobs</h2>
+
+<form method="GET">
+    Title: <input type="text" name="title">
+    Skill: <input type="text" name="skill">
+    <button type="submit">Search</button>
+</form>
+<hr>
+
+{% for job in jobs %}
+    <div style="border: 1px solid gray; padding: 10px; margin-bottom: 10px;">
+        <h3>{{ job.title }}</h3>
+        <p>Company: {{ job.recruiter.display_name }}</p>
+        <p>Category: {{ job.category }}</p>
+        <p>Openings: {{ job.openings }}</p>
+        <p>Skills: {{ job.skills }}</p>
+        <p>{{ job.description }}</p>
+
+        {% if job.id in applied_ids %}
+            <p><b>Already Applied</b></p>
+        {% else %}
+            <form method="POST" action="{% url 'apply' job.id %}">
+                {% csrf_token %}
+                <button type="submit">Apply</button>
+            </form>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>কোনো চাকরি পাওয়া যায়নি।</p>
+{% endfor %}
+
+<p><a href="{% url 'home' %}">Back to Home</a></p>
+{% endblock %}

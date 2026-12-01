@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Jobseeker Profile</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <p>Skills (ext: python, django, sql):<br>
+        <input type="text" name="skills" value="{{ profile.skills }}" size="50" required>
+    </p>
+
+    <p>Resume:
+        <input type="file" name="resume" {% if not profile %}required{% endif %}>
+    </p>
+
+    {% if profile.resume %}
+        <p>Current resume: <a href="{{ profile.resume.url }}">দেখো</a></p>
+    {% endif %}
+
+    <button type="submit">Save Profile</button>
+</form>
+
+<p><a href="{% url 'home' %}">Back to Home</a></p>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Posted Jobs</h2>
+
+{% for job in jobs %}
+    <div style="border: 1px solid gray; padding: 10px; margin-bottom: 10px;">
+        <h3>{{ job.title }}</h3>
+        <p>Category: {{ job.category }}</p>
+        <p>Openings: {{ job.openings }}</p>
+        <p>Skills: {{ job.skills }}</p>
+        <p>{{ job.description }}</p>
+        <p>Posted: {{ job.posted_at }}</p>
+    </div>
+{% empty %}
+    <p>এখনো কোনো চাকরি পোস্ট করা হয়নি।</p>
+{% endfor %}
+
+<p><a href="{% url 'job_post' %}">Post a new job</a> | <a href="{% url 'home' %}">Back to Home</a></p>
+{% endblock %}

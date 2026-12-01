@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Skill Matching Dashboard</h2>
+
+{% if request.user.user_type == 'jobseeker' %}
+    <h3>আপনার skill-এর সাথে মেলে এমন চাকরি</h3>
+
+    {% for job in matched_jobs %}
+        <p>{{ job.title }} | {{ job.recruiter.display_name }} | Skills: {{ job.skills }}</p>
+    {% empty %}
+        <p>কোনো মিলে যাওয়া চাকরি নেই। প্রোফাইলে skills দিয়েছেন তো?</p>
+    {% endfor %}
+
+{% else %}
+    <h3>আপনার চাকরির জন্য উপযুক্ত প্রার্থী</h3>
+
+    {% for p in matches %}
+        <p>{{ p.job_title }} | {{ p.user.display_name }} | Skills: {{ p.skills }} | <a href="{{ p.resume.url }}">Resume</a></p>
+    {% empty %}
+        <p>কোনো মিলে যাওয়া প্রার্থী নেই।</p>
+    {% endfor %}
+{% endif %}
+
+<p><a href="{% url 'home' %}">Back to Home</a></p>
+{% endblock %}

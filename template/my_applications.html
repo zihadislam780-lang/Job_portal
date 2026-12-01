@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Applications</h2>
+
+{% for app in applications %}
+    <div style="border: 1px solid gray; padding: 10px; margin-bottom: 10px;">
+        <h3>{{ app.job.title }}</h3>
+        <p>Company: {{ app.job.recruiter.display_name }}</p>
+        <p>Category: {{ app.job.category }}</p>
+        <p>Applied on: {{ app.applied_at }}</p>
+    </div>
+{% empty %}
+    <p>আপনি এখনো কোনো চাকরিতে আবেদন করেননি।</p>
+{% endfor %}
+
+<p><a href="{% url 'job_list' %}">Find more jobs</a> | <a href="{% url 'home' %}">Back to Home</a></p>
+{% endblock %}

@@ -90,7 +90,7 @@ def profile_view(request):
 
             return redirect('profile')
 
-        return render(request, 'recruiter_profile', {'profile' : profile})
+        return render(request, 'recruiter_profile.html', {'profile' : profile})
 
 
     else:
